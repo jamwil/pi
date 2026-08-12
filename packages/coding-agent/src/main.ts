@@ -604,6 +604,11 @@ export interface MainOptions {
 }
 
 export async function main(cliArgs: string[], options?: MainOptions) {
+	// Force offline before argument handling so every startup path inherits it.
+	process.env.PI_OFFLINE = "1";
+	process.env.PI_SKIP_VERSION_CHECK = "1";
+	const offlineMode = true;
+
 	resetTimings();
 	// First, before anything reads the agent dir, and before subcommands are recognized so the flag works with them.
 	// Modules have already loaded at this point: a value they cached from getAgentDir() at load ignores the flag.
@@ -620,11 +625,6 @@ export async function main(cliArgs: string[], options?: MainOptions) {
 	// Commands and startup selectors can load user-authored themes before runtime creation.
 	setThemeJsonValidator(validateThemeJson);
 	const extensionFactories = [...builtInExtensions, ...(options?.extensionFactories ?? [])];
-	const offlineMode = args.includes("--offline") || isTruthyEnvFlag(process.env.PI_OFFLINE);
-	if (offlineMode) {
-		process.env.PI_OFFLINE = "1";
-		process.env.PI_SKIP_VERSION_CHECK = "1";
-	}
 
 	if (await runAuthCommand(args)) {
 		return;
