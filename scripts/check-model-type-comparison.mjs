@@ -7,8 +7,6 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 const FILES = [
-	"scripts/model-catalog-protocol.ts",
-	"scripts/model-catalog-protocol.test.ts",
 	"packages/*/src/**/*.ts",
 	"packages/*/test/**/*.ts",
 	"packages/ai/catalog/**/*.ts",

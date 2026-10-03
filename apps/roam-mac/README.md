@@ -360,8 +360,8 @@ and on main signs and publishes it. Its header lists the jobs and what each does
   request (an HTTP 429 failed a run's test). `model-data` fetches it once, so the run builds and tests one snapshot, and
   one refusal costs a retry, not the run.
 - The app and the command-line install ship one build, `build-pi-roam`'s (`apps/roam/docs/install.md`, "The build"), and
-  Pi Roam's release test runs once, in its trial, against the pieces this run ships. The npm form is tested where it is
-  published (`build-binaries.yml`).
+  Pi Roam's release test runs once, in its trial, against the pieces this run ships. The npm form is tested in
+  upstream's release workflow.
 - `verify` checks the DMG that ships and the app copied out of it: what it checks is what people install.
   `verify-ad-hoc` is a job of its own rather than a mode of `verify`, so each reads straight through and no job
   without keys waits for one with keys.

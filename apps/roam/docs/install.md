@@ -195,8 +195,8 @@ the 100 MB a request body may carry (a Node piece about 50 MB, the Pi Roam piece
 
 A run of the Mac app's workflow, `pi-roam-mac-release.yml`, builds Pi Roam once for its own commit, and the Mac app and
 the command ship that one build. Its job `build-pi-roam` (Linux x64, no environment, no key) runs steps 1 and 2, step 2
-being the one run of Pi Roam's release test (the npm form is tested where it is published, `build-binaries.yml` with
-`pi-roam-release.yml`), and hands the channel folder on as one tar, `pi-roam-build.tar`, which every job that takes it
+being the one run of Pi Roam's release test (the npm form is tested in upstream's release workflow), and hands the
+channel folder on as one tar, `pi-roam-build.tar`, which every job that takes it
 checks by its sha256 and its entries before it unpacks it (`apps/roam-mac/scripts/unpack-build.sh`). Its `build-app` job
 assembles the app's runtime from the tar (`apps/roam-mac/scripts/payload.sh`: the Pi Roam piece, the darwin-arm64 Node
 piece and every pi-env piece, each checked against the manifest, the Pi Roam piece's links replaced by what they name);
