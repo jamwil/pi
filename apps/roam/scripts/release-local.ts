@@ -66,7 +66,7 @@ export async function workspaceDependencies(
 
 /**
  * Every system pi-env ships a daemon for, as its `bin/` names them: a released Pi Roam deploys them to SSH machines, so
- * its pi-env package must carry all of them (`build-binaries.yml`'s `publish-npm` checks the same list).
+ * its pi-env package must carry all of them (upstream's npm publish checks the same list).
  */
 export const DAEMON_SYSTEMS = [
 	"linux-x64",
@@ -87,8 +87,8 @@ function daemonPath(system: (typeof DAEMON_SYSTEMS)[number]): string {
 /**
  * The daemons the pi-env package at `directory` would not ship runnable, as `bin/`'s relative paths: missing, empty, a
  * link or in a linked folder (`npm pack` leaves links out of `files`: `bin/` and each system's folder must be real
- * folders too), or without the execute mode for everyone (CI's artifacts lose it: `build-binaries.yml` sets it again
- * before publishing; an install keeps a packed file's mode, so one the owner can't run fails there).
+ * folders too), or without the execute mode for everyone (CI's artifacts lose it: upstream's release build sets it
+ * again before publishing; an install keeps a packed file's mode, so one the owner can't run fails there).
  */
 export async function missingDaemons(directory: string): Promise<string[]> {
 	const bin = join(directory, "bin");

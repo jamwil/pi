@@ -1,7 +1,7 @@
 // Fetching pi.dev's model catalog of one pi-ai provider (`fetchPiDevCatalog`), its answer as a tagged result.
 // Network trouble is a result, never thrown; only an abort throws. An empty list is a catalog with no models; a list
 // none of whose models is usable is a failure. pi.dev serves the newest catalog published for a minimum version at or
-// below `?pi-version=`: the coding agent's protocol (`scripts/model-catalog-protocol.ts`).
+// below `?pi-version=`: the coding agent's protocol.
 
 import {
 	type AnyModel,

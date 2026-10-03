@@ -17,7 +17,7 @@ test("lists the non-private direct subfolders and ignores nested package.json fi
 	writeManifest(join(root, "ai"), { name: "@test/ai", version: "1.0.0" });
 	writeManifest(join(root, "evals"), { name: "@test/evals", version: "1.0.0", private: true });
 	mkdirSync(join(root, "notes"));
-	// Leftover build output, as scripts/build-binaries.sh writes it, with a copy of the package's manifest.
+	// Leftover build output, as a binary build writes it, with a copy of the package's manifest.
 	writeManifest(join(root, "ai", "binaries", "darwin-arm64"), { name: "@test/ai", version: "0.9.0" });
 
 	assert.deepEqual(getPublicWorkspacePackages(root), [
@@ -26,8 +26,7 @@ test("lists the non-private direct subfolders and ignores nested package.json fi
 	]);
 });
 
-// Pi Roam (apps/roam) is published by build-binaries.yml's publish-pi-roam alone, from the tarball pi-roam-release.yml
-// packed: pi's publish list (scripts/publish.mjs, preview-packages.mjs) reads `packages/*` only, never `apps/`.
+// Pi Roam (apps/roam) is published from its own release tarball: pi's publish list reads `packages/*` only, never `apps/`.
 test("the repository's publish list holds no app, Pi Roam included", () => {
 	const root = new URL("../packages", import.meta.url).pathname;
 	const names = getPublicWorkspacePackages(root).map((pkg) => pkg.name);
